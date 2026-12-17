@@ -67,9 +67,9 @@ function handleProjectileCollisions() {
     for (var j = 0; j < projectiles.length; j++) {
       var currentProjectile = projectiles[j];
       if (
-        isCollidingWithProjectile(currentProjectile, currentObject) === true
+        isCollidingWithProjectile(currentObject, currentProjectile) === true
       ) {
-        handleProjectileCollisions(i, j);
+        handleProjectileObjectCollision(j, i);
       }
     }
   }

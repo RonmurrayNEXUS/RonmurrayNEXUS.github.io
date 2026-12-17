@@ -66,7 +66,9 @@ function handleProjectileCollisions() {
     var currentObject = gameObjects[i];
     for (var j = 0; j < projectiles.length; j++) {
       var currentProjectile = projectiles[j];
-      if (isCollidingWithProjectile(currentProjectile, currentObject) === true) {
+      if (
+        isCollidingWithProjectile(currentProjectile, currentObject) === true
+      ) {
         handleProjectileCollisions(i, j);
       }
     }
@@ -79,7 +81,7 @@ function handleHallebotGenericCollisions() {
     var currentObject = gameObjects[i];
     if (currentObject.type !== "platform") {
       if (isGenericCollision(currentObject) === true) {
-        handleHallebotGenericCollisions(i);
+        handleHallebotGenericCollisions[i];
       }
     }
   }

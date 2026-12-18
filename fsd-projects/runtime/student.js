@@ -2,14 +2,14 @@ function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
   for (var i = 0; i < scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
-    buildingInstance.x += buildingInstance.speedX + currentLevel.speed;
+    buildingInstance.x += buildingInstance.speedX - currentLevel.speed;
     if (buildingInstance.x + buildingInstance.width < 0) {
       buildingInstance.x = scenery.building.loopWidth;
     }
   }
   for (var i = 0; i < scenery.lamp.instances.length; i++) {
     var lampInstance = scenery.lamp.instances[i];
-    lampInstance.x += lampInstance.speedX + currentLevel.speed;
+    lampInstance.x += lampInstance.speedX - currentLevel.speed;
     if (lampInstance.x + lampInstance.width < 0) {
       lampInstance.x = scenery.lamp.loopWidth;
     }
@@ -81,7 +81,7 @@ function handleHallebotGenericCollisions() {
     var currentObject = gameObjects[i];
     if (currentObject.type !== "platform") {
       if (isGenericCollision(currentObject) === true) {
-        handleHallebotGenericCollisions[i];
+        handleHallebotGenericCollision(i);
       }
     }
   }
